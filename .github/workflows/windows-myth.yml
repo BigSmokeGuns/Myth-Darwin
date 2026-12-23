@@ -137,14 +137,27 @@ jobs:
           set -euo pipefail
           run="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/angle-windows.yml/runs?status=success&per_page=1" \
             --jq '.workflow_runs[0].id')"
-          [ -n "$run" ] || { echo "no successful ANGLE for Windows run" >&2; exit 1; }
-          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" \
-            --jq '.artifacts[] | select(.name == "angle-windows-x64" and (.expired | not)) | .id' | head -1)"
-          [ -n "$id" ] || { echo "run $run has no angle-windows-x64 artifact that has not expired" >&2; exit 1; }
-          echo "ANGLE from run $run, artifact $id"
           mkdir -p prebuilt/win-x64
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > angle.zip
+          id=""
+          if [ -n "$run" ] && [ "$run" != null ]; then
+            id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" \
+              --jq '.artifacts[] | select(.name == "angle-windows-x64" and (.expired | not)) | .id' | head -1)"
+          fi
+          if [ -n "$id" ]; then
+            echo "ANGLE from run $run, artifact $id"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > angle.zip
+          else
+            # Initial bootstrap: the same pinned ANGLE was built by LegendEX-Darwin.
+            id="$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+              --jq '.[] | select(.draft and .tag_name == "build-inputs") | .assets[] | select(.name == "angle-windows-x64.zip") | .id' | head -1)"
+            [ -n "$id" ] || { echo "no matching ANGLE artifact or draft bootstrap" >&2; exit 1; }
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > angle.zip
+            echo '4925e02d79689396423da331df459b7d06dab755a6acde3a454124cd42b6256a  angle.zip' | sha256sum -c -
+          fi
           unzip -q -o angle.zip -d prebuilt/win-x64
+          expected="$(grep -E '^[a-f0-9]{40}$' runtime/win/ANGLE_COMMIT | head -1 | tr -d '\r')"
+          actual="$(tr -d '\r\n' < prebuilt/win-x64/commit.txt)"
+          [ "$actual" = "$expected" ] || { echo "ANGLE commit mismatch: $actual" >&2; exit 1; }
           ls -l prebuilt/win-x64
 
       - name: Package

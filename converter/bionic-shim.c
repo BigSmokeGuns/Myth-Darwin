@@ -635,6 +635,16 @@ size_t __strlen_chk(const char *s, size_t n)
     return len;
 }
 
+char *__strchr_chk(const char *s, int c, size_t n)
+{
+    for (; n; --n, ++s) {
+        if ((unsigned char)*s == (unsigned char)c) return (char *)s;
+        if (!*s) return NULL;
+    }
+    __chk_fail();
+    return NULL;
+}
+
 void *__memcpy_chk(void *dst, const void *src, size_t n, size_t dstlen)
 {
     if (n > dstlen) __chk_fail();

@@ -3835,7 +3835,7 @@ static void *guest_seed_packet_log(int slot, bool *ok, uint64_t *board_out, bool
      * read the same three things, so the log can say which one is empty. */
     if (!quiet) {
         uint64_t got_slot = 0, app_ptr = 0, board_ptr = 0;
-        void *slot_addr = tl_aot_guest_data_ptr_any(0x2511918);
+        void *slot_addr = tl_aot_guest_data_ptr_any(0x263d800);
         if (slot_addr && guest_read((uint64_t)(uintptr_t)slot_addr, &got_slot, sizeof got_slot)) {
             app_ptr = got_slot;
             if (app_ptr) {
@@ -5352,13 +5352,13 @@ static uint64_t guest_cursor_placement_service(void)
     static bool init_failed;
     uint64_t singleton = 0;
     if (init_failed) return 0;
-    void *slot = tl_aot_guest_data_ptr_any(0x256ad20);
+    void *slot = tl_aot_guest_data_ptr_any(0x2696f50);
     if (!slot || !guest_read_bytes((uint64_t)(uintptr_t)slot, &singleton, sizeof singleton)) return 0;
     if (singleton) return singleton;
     bool ok = false;
-    uint64_t object = guest_call2(guest_code(0x531190), 8, 0, &ok);
+    uint64_t object = guest_call2(guest_code(0x565610), 8, 0, &ok);
     if (!ok || !object) return 0;
-    guest_call2(guest_code(0x9b9a50), object, 0, &ok);
+    guest_call2(guest_code(0x9f7244), object, 0, &ok);
     if (!ok) { init_failed = true; return 0; }
     if (!guest_read_bytes((uint64_t)(uintptr_t)slot, &singleton, sizeof singleton)) return 0;
     return singleton;
@@ -5427,7 +5427,7 @@ static void guest_cursor_placement(tl_pvz2_cursor_snapshot *geometry, uint64_t b
         bool ok = false;
         int tile[2] = {col, row};
         if (singleton && guest_read_bytes(pending + 0x4c, &mode, sizeof mode)) {
-            uint64_t result = guest_call4(guest_code(0x9ba7f4), singleton,
+            uint64_t result = guest_call4(guest_code(0x9f7fe8), singleton,
                                           (uint64_t)(uintptr_t)tile, pending + 0x40, mode, &ok);
             if (ok) { known = 1; allowed = (result & 1) != 0; }
         }
@@ -5598,8 +5598,10 @@ static void guest_cursor_update(void)
          * only when they have the app's own size and design height. */
         if (!app) app = cursor_app_candidate((uint64_t)(uintptr_t)guest_app_object());
         if (!app) {
-            void *slot = tl_aot_guest_data_ptr_any(0x25a4e50);
-            if (slot) app = cursor_app_candidate(*(uint64_t *)slot);
+            void *slot = tl_aot_guest_data_ptr_any(0x26d1398);
+            uint64_t candidate = 0;
+            if (slot && guest_read((uint64_t)(uintptr_t)slot, &candidate, sizeof candidate))
+                app = cursor_app_candidate(candidate);
         }
         int app_size[2] = {0}, board_xy[2] = {0}, dimensions[2] = {0};
         float camera[3] = {0}, app_scale = 0, row_offset = 0;
@@ -5745,7 +5747,7 @@ static void guest_cursor_check(void)
         tl_log_line("pvz2: cursor check: no active plant cursor at %d,%d", g_cursor_check_down.x, g_cursor_check_down.y);
         return;
     }
-    guest_call_x8(guest_code(0x10c651c), cursor, 0, grid, &ok);
+    guest_call_x8(guest_code(0x1112c7c), cursor, 0, grid, &ok);
     int x = tl_cursor_grid_axis(&s, 0, g_cursor_check_down.x);
     int y = tl_cursor_grid_axis(&s, 1, g_cursor_check_down.y);
     if (x < 0 || x >= s.columns) x = -1;
@@ -6802,10 +6804,11 @@ void tl_pvz2_lifecycle_foreground(void) { lifecycle_request(2); }
 static void *guest_app_object(void)
 {
     void *global = tl_aot_guest_data_ptr_any(GUEST_DRIVER_GLOBAL);
-    if (!global) return NULL;
-    uint64_t driver = *(uint64_t *)global;
-    if (!driver) return NULL;
-    return (void *)(uintptr_t)*(uint64_t *)(driver + 0x98);
+    uint64_t driver = 0, app = 0;
+    if (!global || !guest_read((uint64_t)(uintptr_t)global, &driver, sizeof driver) || !driver)
+        return NULL;
+    if (!guest_read(driver + 0x98, &app, sizeof app)) return NULL;
+    return (void *)(uintptr_t)app;
 }
 
 static bool orientation_path_on(void)

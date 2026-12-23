@@ -121,8 +121,7 @@ static const char *synth_content(const char *path, char *buf, size_t n)
     }
     if (!strcmp(path, "/proc/self/maps") || (!strncmp(path, "/proc/", 6) && strstr(path, "/maps") && !strcmp(strstr(path, "/maps"), "/maps"))) {
         size_t tl_ld_maps(char *buf, size_t n, const char *libdir);
-        char dir[1024]; snprintf(dir, sizeof(dir), "%s/lib", tl_data_dir());
-        tl_ld_maps(buf, n, dir);
+        tl_ld_maps(buf, n, "/data/app/~~husk==/com.ea.game.pvz2_myt-1/lib/arm64");
         return buf;
     }
     if (!strcmp(path, "/proc/self/status")) {

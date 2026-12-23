@@ -46,3 +46,25 @@ Reference: LegendEX 2.2. Target: Myth 1.0 (`1.0.myt`).
 | `GUEST_DRIVER_GLOBAL` | `0x26fb488` | `0x26d1398` | data | 5 votes; medium |
 | `GUEST_ORIENTATION_CACHE` | `0x26ab6b8` | `0x26816b8` | data | 2 votes; medium |
 | `GUEST_SET_WIDTH_HEIGHT` | `0x981efc` | `0x97bfb4` | code | code 94%; high |
+
+## Additional cursor and initialization sites
+
+Several cursor and app globals in the inherited driver used older Reflourished addresses. Matched against that original reference binary, rather than interpreting those addresses in LegendEX, their Myth targets are:
+
+| Purpose | Myth address | Evidence |
+|---|---|---|
+| App GOT slot | `0x263d800` | 2,186 matched reference votes |
+| Placement service global | `0x2696f50` | 489 matched reference votes |
+| Operator new PLT | `0x565610` | `_Znwm` jump-slot relocation `0x2634e60` |
+| Placement service constructor | `0x9f7244` | function correspondence |
+| Placement validity method | `0x9f7fe8` | identical normalized instructions |
+| Plant cursor grid method | `0x1112c7c` | identical normalized instructions |
+| MainMenu | `0x24ab618` | RTTI `8MainMenu`, 23/23 matching virtual functions |
+| SeedPacket | `0x24d31a8` | RTTI |
+| SeedPacket_Tool | `0x24d2f70` | RTTI |
+| HarvestableBoostPacket | `0x25e1f50` | RTTI |
+| PlantCursor | `0x25b71d0` | RTTI |
+| PlantfoodCursor | `0x2541350` | RTTI |
+| ToolPacketCursor | `0x25aee10` | RTTI |
+
+All addresses are static findings. Live object layouts and behavior are tested separately.
