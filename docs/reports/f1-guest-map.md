@@ -66,5 +66,6 @@ Several cursor and app globals in the inherited driver used older Reflourished a
 | PlantCursor | `0x25b71d0` | RTTI |
 | PlantfoodCursor | `0x2541350` | RTTI |
 | ToolPacketCursor | `0x25aee10` | RTTI |
+| Board pause registry field | `+0x6c8` | two native callers load it at `0xaefda4` and `0xaf3510` before calling `0x819644` |
 
 All addresses are static findings. Live object layouts and behavior are tested separately.

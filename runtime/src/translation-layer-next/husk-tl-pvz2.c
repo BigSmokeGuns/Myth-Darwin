@@ -3453,14 +3453,13 @@ static bool guest_widget_shown_raw(void *widget)
 
 /* Keyboard presses bypass the widget manager's pointer dispatch. Apply its
  * modal ownership and the board's pause/state checks before calling a HUD
- * handler. Reflourished 1.4.2: ab6858 names state 5 PlayingLevel; ab21dc and
- * ab6064 consult the pause registry at board+6c8 (Myth 1.0: +0x6d0, the
- * only board offset the 1.4.2 notes get wrong; AnyPaused's caller at guest
- * afb614 reads ldr x0,[x19,#0x6d0]). Its own AnyPaused predicate
- * is 7dec64. WidgetManager::SetBaseModal (1555908) stores the modal at +e0;
+ * handler. Myth's native callers at 0xaefda4 and 0xaf3510 both load the
+ * pause registry at board+0x6c8 before calling AnyPaused. WidgetManager's
+ * SetBaseModal stores the modal at +0xe0;
  * +c8 is keyboard focus, NOT the modal. All reads/calls run on the game thread.
  * Unknown state fails closed, including a board that is being torn down. */
 #define GUEST_ANY_PAUSED 0x819644
+#define GUEST_BOARD_PAUSE_REGISTRY 0x6c8
 
 /* The predicate itself, without the log: the badge snapshot asks every frame,
  * so it gets the answer and the reason only (the caller logs a transition). */
@@ -3487,12 +3486,12 @@ static uint64_t guest_live_board_probe_raw(bool raw, const char **reason, int *s
     if (board_out) *board_out = board;
     bool reads = raw
         ? (guest_read_bytes_raw(board + 0xe0, &state, sizeof state) &&
-           guest_read_bytes_raw(board + 0x6d0, &pause_registry, sizeof pause_registry) &&
+           guest_read_bytes_raw(board + GUEST_BOARD_PAUSE_REGISTRY, &pause_registry, sizeof pause_registry) &&
            guest_read_bytes_raw(board + 0x20, &manager, sizeof manager) &&
            manager && pause_registry &&
            guest_read_bytes_raw(manager + 0xe0, &modal, sizeof modal))
         : (guest_read_bytes(board + 0xe0, &state, sizeof state) &&
-           guest_read_bytes(board + 0x6d0, &pause_registry, sizeof pause_registry) &&
+           guest_read_bytes(board + GUEST_BOARD_PAUSE_REGISTRY, &pause_registry, sizeof pause_registry) &&
            guest_read_bytes(board + 0x20, &manager, sizeof manager) &&
            manager && pause_registry &&
            guest_read_bytes(manager + 0xe0, &modal, sizeof modal));
