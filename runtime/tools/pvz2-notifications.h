@@ -79,7 +79,7 @@ static void pvz2_notifications_init(void)
 {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        pvz2_notification_queue = dispatch_queue_create("io.reflourished.pvz2.notifications", DISPATCH_QUEUE_SERIAL);
+        pvz2_notification_queue = dispatch_queue_create("io.github.bigsmokeguns.pvz2myth.notifications", DISPATCH_QUEUE_SERIAL);
         pvz2_pending_reminders = [NSMutableDictionary dictionary];
         pvz2_channel_sounds = [NSMutableDictionary dictionary];
         pvz2_logged_dropped_repeats = [NSMutableSet set];
