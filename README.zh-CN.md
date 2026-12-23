@@ -8,10 +8,10 @@
 
 - 改版原作者：某个Tony
 - 移植作者：BigSmokeGuns
-- 移植版本：0.1.0（开发中）
+- 移植版本：0.1.0（预览版）
 - 移植基础：[PvZ2LegendEX-Darwin](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin)
 
-**当前状态**：初始移植开发中。已核对游戏文件并重定位游戏驱动地址。Windows 原生运行与 iOS 真机效果尚待验证。Myth 仅需要 APK 和 OBB，无额外 CDN 文件。
+**当前状态**：Windows x64 已通过原生启动、缓存启动和重新编译冒烟测试。本机已进入 Myth's House - Day 5 关卡并验证鼠标输入。iOS Slim 已通过 CI 编译，真机安装及游戏体验仍待验证。原版 APK 和 OBB 足以离线游玩。
 
 
 ## 安装游戏

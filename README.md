@@ -10,10 +10,10 @@ PvZ2 Myth 1.0 for iPhone, iPad (iOS 15.5+) and Windows x64.
 
 - Original mod author: 某个Tony
 - Port author: BigSmokeGuns
-- Port version: 0.1.0 (in development)
+- Port version: 0.1.0 (preview)
 - Port base: [PvZ2LegendEX-Darwin](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin)
 
-**Status:** Initial port in development. The APK and OBB are pinned and the game driver has been relocated against the Myth binary. Native execution and iOS device testing are pending. Myth uses the original APK and OBB without an additional CDN.
+**Status:** Windows x64 passed the native startup and translation-cache smoke tests. Local testing reached Myth's House - Day 5 with working mouse controls. The iOS Slim build has compiled in CI; device installation and gameplay are pending verification. The original APK and OBB are sufficient for offline play.
 
 
 ## Install

@@ -23,4 +23,4 @@ The static ARM64 inspection identified 44 call sites to the hook installers. The
 
 The AOT converter redirects both hook installers to the host shim and reserves hook slots for the verified entries. The Windows recompiler includes the writable segments of both mod libraries, where their native hook installers can build trampolines.
 
-Static analysis verifies the target addresses and loading contract. Runtime confirmation of active hooks, startup and gameplay remains required.
+Windows runtime testing confirms both mod libraries initialize and the first level runs with mod projectile hooks active. iOS compilation succeeds; its device runtime and any legacy hook paths still need testing.
