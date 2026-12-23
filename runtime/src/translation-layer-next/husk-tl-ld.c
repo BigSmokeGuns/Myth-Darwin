@@ -247,6 +247,16 @@ static bool fetch_from_apks(const char *name, uint8_t **out, size_t *len)
     return false;
 }
 
+bool tl_ld_apk_library_data(const char *path, uint8_t **data, size_t *length)
+{
+    const char prefix[] = TL_ANDROID_NATIVE_LIBRARY_DIR "/";
+    if (!path || strncmp(path, prefix, sizeof(prefix) - 1)) return false;
+    const char *name = path + sizeof(prefix) - 1;
+    size_t n = strlen(name);
+    if (n < 4 || n >= 128 || strchr(name, '/') || strcmp(name + n - 3, ".so")) return false;
+    return fetch_from_apks(name, data, length);
+}
+
 /* A library's bytes from the APKs written to dest (the native library directory's empty stand-in for it): an app that reads one of
  * its libraries as a file (.NET for Android maps its assembly store, libassembly-store.so, from there) gets what Android's
  * installer would have extracted. */

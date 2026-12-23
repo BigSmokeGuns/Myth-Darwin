@@ -22,6 +22,7 @@
 #include <sys/mman.h>
 
 #include "husk-tl-va.h"
+#include "husk-tl-ld.h"
 
 #define Z_PREFIX
 #include "zlib-guest/zlib.h"
@@ -41,7 +42,7 @@ static const char *synth_content(const char *path, char *buf, size_t n)
 {
     SYSTEM_INFO si; GetSystemInfo(&si);
     if (!strcmp(path, "/proc/self/maps") || (!strncmp(path, "/proc/", 6) && strstr(path, "/maps") && !strcmp(strstr(path, "/maps"), "/maps"))) {
-        tl_ld_maps(buf, n, "/data/app/~~husk==/com.ea.game.pvz2_myt-1/lib/arm64");
+        tl_ld_maps(buf, n, TL_ANDROID_NATIVE_LIBRARY_DIR);
         return buf;
     }
     if (!strcmp(path, "/proc/cpuinfo")) {
@@ -72,7 +73,7 @@ static const char *synth_content(const char *path, char *buf, size_t n)
 }
 
 /* A descriptor reading `content`: a temporary file that Windows deletes when it is closed. */
-static int synth_fd(const char *content)
+static int synth_fd_n(const void *content, size_t length)
 {
     char dir[1100], name[1200];
     snprintf(dir, sizeof(dir), "%s/cache", tl_data_dir());
@@ -82,10 +83,17 @@ static int synth_fd(const char *content)
     HANDLE h = CreateFileA(name, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
                            CREATE_ALWAYS, FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, NULL);
     if (h == INVALID_HANDLE_VALUE) return -1;
-    DWORD w = 0; WriteFile(h, content, (DWORD)strlen(content), &w, NULL);
-    SetFilePointer(h, 0, NULL, FILE_BEGIN);
-    return _open_osfhandle((intptr_t)h, _O_RDONLY | _O_BINARY);
+    DWORD w = 0;
+    if (length > MAXDWORD || !WriteFile(h, content, (DWORD)length, &w, NULL) || w != length ||
+        SetFilePointer(h, 0, NULL, FILE_BEGIN) == INVALID_SET_FILE_POINTER) {
+        CloseHandle(h);
+        return -1;
+    }
+    int fd = _open_osfhandle((intptr_t)h, _O_RDONLY | _O_BINARY);
+    if (fd < 0) CloseHandle(h);
+    return fd;
 }
+static int synth_fd(const char *content) { return synth_fd_n(content, strlen(content)); }
 /* /dev/urandom and /dev/random: a descriptor on NUL that read() fills from the system's random source. */
 #include <bcrypt.h>
 static volatile LONG g_random_fd[16];
@@ -103,6 +111,13 @@ static void forget_fd(int fd) { for (int i = 0; i < 16; i++) InterlockedCompareE
 
 static int synth_open(const char *path)
 {
+    uint8_t *bytes = NULL;
+    size_t length = 0;
+    if (tl_ld_apk_library_data(path, &bytes, &length)) {
+        int fd = synth_fd_n(bytes, length);
+        free(bytes);
+        return fd;
+    }
     if (!strncmp(path, "/dev/", 5)) return dev_open(path);
     if (strncmp(path, "/proc/", 6) && strncmp(path, "/sys/", 5)) return -1;
     static __thread char content[65536];
