@@ -370,9 +370,10 @@ static void audio_session_setup(void);
 static void display_size_pixels(UIWindowScene *windowScene, int *out_w, int *out_h);
 
 /* Scripted input, for the simulator (which has no input a script can send):
- * TL_PVZ2_TAP="x,y;wait:3;drag:x1,y1,x2,y2;..." in the game's own pixels, the Mac
- * test app's language. It starts TL_PVZ2_TAP_DELAY seconds (default 3) after the game
- * has started. Launch with SIMCTL_CHILD_TL_PVZ2_TAP=... to set it in the simulator. */
+ * TL_PVZ2_TAP="x,y;wait:3;drag:x1,y1,x2,y2;press:text;keyboard:hide;return;..." in the
+ * game's own pixels, the Mac test app's language. It starts TL_PVZ2_TAP_DELAY seconds
+ * (default 3) after the game has started. Launch with SIMCTL_CHILD_TL_PVZ2_TAP=... to
+ * set it in the simulator. */
 static void test_text(const char *text);
 static void test_keyboard_hide(void);
 static void test_return(void);
