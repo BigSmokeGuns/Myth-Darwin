@@ -60,7 +60,7 @@ Several cursor and app globals in the inherited driver used older Reflourished a
 | Placement validity method | `0x9f7fe8` | identical normalized instructions |
 | Plant cursor grid method | `0x1112c7c` | identical normalized instructions |
 | MainMenu | `0x24ab618` | RTTI `8MainMenu`, 23/23 matching virtual functions |
-| SeedPacket | `0x24d31a8` | RTTI |
+| SeedPacket | `0x25d8840` | primary RTTI vtable and matching live object address |
 | SeedPacket_Tool | `0x24d2f70` | RTTI |
 | HarvestableBoostPacket | `0x25e1f50` | RTTI |
 | PlantCursor | `0x25b71d0` | RTTI |

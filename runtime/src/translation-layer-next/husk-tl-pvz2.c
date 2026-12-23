@@ -4107,7 +4107,7 @@ static void guest_seed_pick(int slot)
      * release below handles. SeedPacket_Powerup is left to the power-up keys. The vtables are
      * Myth 1.0's (RTTI-verified); the 1.4.2 values are in GAME-NOTES.md. */
     static const struct { uint64_t vtable; const char *name; } k_packets[] = {
-        { 0x24d31a8, "SeedPacket" }, { 0x24d2f70, "SeedPacket_Tool" }, { 0x25e1f50, "HarvestableBoostPacket" },
+        { 0x25d8840, "SeedPacket" }, { 0x24d2f70, "SeedPacket_Tool" }, { 0x25e1f50, "HarvestableBoostPacket" },
     };
     const char *packet_class = NULL;
     for (size_t i = 0; i < sizeof k_packets / sizeof k_packets[0] && !packet_class; i++) {
