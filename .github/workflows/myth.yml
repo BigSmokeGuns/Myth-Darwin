@@ -29,10 +29,6 @@ on:
         type: choice
         options: [iPhone/iPad, iPhone/iPad and Mac]
         default: iPhone/iPad
-      simulator_smoke:
-        description: "Also build the iOS Simulator app and run it on a macOS runner (slim, imports the APK and OBB from the draft release)"
-        type: boolean
-        default: false
 
 # A second dispatch while one is still waiting cancels the first. The wait for a macOS
 # runner is longer than the build, so a stale queued run costs the next one its turn.
@@ -119,6 +115,15 @@ jobs:
           ls -lh out/*.ipa out/*.dmg 2>/dev/null || ls -lh out
           echo "--- the converted libraries:"
           ls -lh out/.work/ios-dylibs/*.dylib 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: myth-ios-${{ steps.meta.outputs.version }}
+          path: |
+            out/*.ipa
+            out/*.dmg
+          if-no-files-found: error
+          retention-days: 14
 
       - name: The build log, kept when something fails
         if: failure()
