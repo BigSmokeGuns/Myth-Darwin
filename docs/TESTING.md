@@ -285,10 +285,10 @@ The iPhone's screen (the Dynamic Island, the rounded corners) without an iPhone,
 Apple-silicon Mac with Xcode's iOS Simulator and an iOS runtime installed:
 
 ```sh
-./build.sh --ios-sim --slim --apk "PvZ2 Reflourished 1.5.0.apk"
+./build.sh --ios-sim --slim --apk "Myth-1.0.apk"
 ```
 
-This builds `out/PvZ2-Reflourished-sim.app`, ad-hoc signed with no entitlements (a signature
+This builds `out/PvZ2-Myth-sim.app`, ad-hoc signed with no entitlements (a signature
 that carries `get-task-allow` is refused: "Security policy issue"). The host is compiled for the
 simulator and bundle copies of the converted game libraries are relabelled `IOSSIMULATOR`. ANGLE
 is its own simulator build (`prebuilt/ios-simulator`; `REBUILD_ANGLE=1` rebuilds it with
@@ -300,10 +300,11 @@ optionally a save (`$C/Documents/data` takes a test run's `data/` folder as it i
 
 ```sh
 xcrun simctl boot "iPhone 18 Pro"
-xcrun simctl install booted out/PvZ2-Reflourished-sim.app
+xcrun simctl install booted out/PvZ2-Myth-sim.app
 C="$(xcrun simctl get_app_container booted io.github.bigsmokeguns.pvz2myth-darwin data)"
 mkdir -p "$C/Documents/obb"
-cp out/.work/game.obb "$C/Documents/obb/main.675.com.ea.game.pvz2_rfl.obb"
+cp out/.work/game.apk "$C/Documents/pvz2.apk"
+cp out/.work/game.obb "$C/Documents/obb/main.700.com.ea.game.pvz2_myt.obb"
 SIMCTL_CHILD_TL_PVZ2_TAP="1310,1100;wait:14" xcrun simctl launch booted io.github.bigsmokeguns.pvz2myth-darwin
 xcrun simctl io booted screenshot --mask=black out/ios-sim.png
 ```
