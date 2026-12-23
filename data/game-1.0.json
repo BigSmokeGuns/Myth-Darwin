@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "name": "Myth",
+  "app_name": "PvZ2 Myth",
+  "package": "com.ea.game.pvz2_myt",
+  "version_code": 700,
+  "version_name": "1.0.myt",
+  "base_version": "10.0.1",
+  "obb_name": "main.700.com.ea.game.pvz2_myt.obb",
+  "apk_sha256": "4f9d059ba51e2cd861e2247ffad993a0a039dc437c8eccc0eaa8bc79121921cf",
+  "apk_size": 32493384,
+  "obb_sha256": "a5610a38eb95543a555cb40d3b7ddfa90a8f95e14cbbec07e3d20ac8ce925543",
+  "obb_size": 1173278720,
+  "inputs": {
+    "release": "build-inputs",
+    "apk_asset": "Myth-1.0.apk",
+    "obb_asset": "main.700.com.ea.game.pvz2_myt.obb",
+    "note": "Private draft release for CI."
+  },
+  "libs": [
+    "libc++_shared",
+    "libNimble",
+    "libPVZ2",
+    "libPVZ2EVO",
+    "libTonyProject"
+  ],
+  "libs_sha256": {
+    "libNimble.so": "43586263eaba06b7a4cfb5528bffaefdff2ee8dc21589958d16476a7b92d3ac7",
+    "libPVZ2.so": "64a137c47d2cd811974404f4ec6f2716285f70fe85cb995cb940a8718c49a9be",
+    "libPVZ2EVO.so": "af400db0cbde2e5ff164572cddc293eaf1b658bf754d30c5570f586d567df043",
+    "libTonyProject.so": "939eea658927fe25c88df53121b3f92376dc7d4c6193df13bfbb78bef3db5a18",
+    "libc++_shared.so": "41447603146d9d2c88b70a053eca4f47a48d8018c1256ed5ac294ccd13e81396",
+    "libcrashlytics-common.so": "992a680b660320e22e4f5ec4061ad71c3d6cd660bb6ce4490a5cd04cff640758",
+    "libcrashlytics-handler.so": "55e322cfdfcc8b966b3acccf25f9dc6b5769237a4e9122626b20dcc6b46558bc",
+    "libcrashlytics-trampoline.so": "3bb0f74c299f96b74a67f8f0d159bb7d779ce1d232c24cc23bd567ff477e2d29",
+    "libcrashlytics.so": "c0a52f6494f460ed5fb4acc902371826acfd32c670dff72ef2e0934d5f9ebd91"
+  },
+  "mod_lib": null,
+  "cdn_url": null,
+  "cdn_runtime_base": null,
+  "notes": [
+    "Mod author: 某个Tony. Port author: BigSmokeGuns.",
+    "The original Myth 1.0 APK and OBB are supplied by the player.",
+    "Both mod libraries are part of the pinned APK and must be loaded.",
+    "No external CDN is required for this release."
+  ]
+}
