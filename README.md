@@ -13,7 +13,7 @@ PvZ2 Myth 1.0 for iPhone, iPad (iOS 15.5+) and Windows x64.
 - Port version: 0.1.0 (preview)
 - Port base: [PvZ2LegendEX-Darwin](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin)
 
-**Status:** Windows x64 passed the native startup and translation-cache smoke tests. Local testing reached Myth's House - Day 5 with working mouse controls. iOS: the Slim IPA compiles in CI (workflow Myth for iPhone, iPad and Mac, optionally with `simulator_smoke=true` to boot the simulator app and start the game there). Device installation and gameplay are still pending verification. The original APK and OBB are sufficient for offline play.
+**Status:** Windows x64 passed the native startup and translation-cache smoke tests. Local testing reached Myth's House - Day 5 with working mouse controls. iOS: the Slim IPA compiles in CI (workflow Myth for iPhone, iPad and Mac, optionally with `simulator_smoke=true` to boot the simulator app and start the game there). The released iOS 0.1.0 Slim IPA has also been tested on a physical device and confirmed to install and run. The original APK and OBB are sufficient for offline play.
 
 
 ## Install
