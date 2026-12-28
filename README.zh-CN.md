@@ -8,7 +8,7 @@
 
 - 改版原作者：某个Tony
 - 移植作者：BigSmokeGuns
-- 移植版本：0.1.0（预览版）
+- 移植版本：0.1.1
 - 移植基础：[PvZ2LegendEX-Darwin](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin)
 
 **当前状态**：Windows x64 已通过原生启动、缓存启动和重新编译冒烟测试。本机已进入 Myth's House - Day 5 关卡并验证鼠标输入。已发布的 iOS 0.1.0 Slim IPA 已通过真机安装及运行验证。原版 APK 和 OBB 足以离线游玩。
